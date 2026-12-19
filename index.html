@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ALIF PLAY - 2 Game</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#07040c;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  /* Tombol Pindah Game */
+  .switcher{display:flex;gap:8px;padding:10px;background:#10091d;border-bottom:1px solid #bd70ff66;justify-content:center;flex-shrink:0}
+  .switcher button{flex:1;max-width:220px;padding:12px 10px;border:1px solid #c084fc66;border-radius:99px;background:#180e2b;color:#fff;font-weight:800;font-size:13px;cursor:pointer}
+  .switcher button.active{background:linear-gradient(100deg,#7c3aed,#c026d3);border-color:#e879f9;box-shadow:0 0 16px #9333ea66}
+  .switcher button:nth-child(2).active{background:linear-gradient(90deg,#001aff,#0066ff);border-color:#00b4ff;box-shadow:0 0 16px #0066ff66}
+  .wrap{flex:1;position:relative;overflow:hidden}
+  iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#fff}
+  iframe.show{display:block}
+</style>
+</head>
+<body>
+
+<div class="switcher">
+  <button id="btn1" class="active" onclick="pindah(1)">🎮 GAME 1 : VOID RUNNER</button>
+  <button id="btn2" onclick="pindah(2)">🐤 GAME 2 : ALIF PLAY</button>
+</div>
+
+<div class="wrap">
+  <iframe id="game1" class="show" src="https://diegoryuga.github.io/game/void"></iframe>
+  <iframe id="game2" src="https://aliprizki731-sketch.github.io/alif-play2/"></iframe>
+</div>
+
+<script>
+function pindah(n){
+  document.getElementById('game1').classList.toggle('show', n===1);
+  document.getElementById('game2').classList.toggle('show', n===2);
+  document.getElementById('btn1').classList.toggle('active', n===1);
+  document.getElementById('btn2').classList.toggle('active', n===2);
+}
+</script>
+</body>
+</html>
